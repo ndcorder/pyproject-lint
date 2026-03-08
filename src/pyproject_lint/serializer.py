@@ -60,7 +60,7 @@ def _dump_table(
 
     for key in data:
         value = data[key]
-        if isinstance(value, dict) and not _is_inline_table(value):
+        if isinstance(value, dict):
             table_keys.append(key)
         else:
             simple_keys.append(key)
