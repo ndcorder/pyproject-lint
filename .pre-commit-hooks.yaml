@@ -1,0 +1,8 @@
+- id: pyproject-lint
+  name: pyproject-lint
+  description: Lint pyproject.toml files against PEP standards and backend schemas
+  entry: pyproject-lint check
+  language: python
+  files: pyproject\.toml$
+  types: [toml]
+  additional_dependencies: []
