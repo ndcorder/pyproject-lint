@@ -2,7 +2,17 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
+
+_BARE_KEY_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+
+
+def _quote_key(key: str) -> str:
+    """Quote a TOML key if it contains special characters."""
+    if _BARE_KEY_RE.match(key):
+        return key
+    return f'"{_escape_string(key)}"'
 
 
 def _escape_string(s: str) -> str:
@@ -38,7 +48,9 @@ def _format_value(value: Any, indent: int = 0) -> str:
         return "\n".join(lines)
     if isinstance(value, dict):
         # Inline table for simple cases
-        items = ", ".join(f"{k} = {_format_value(v)}" for k, v in value.items())
+        items = ", ".join(
+            f"{_quote_key(k)} = {_format_value(v)}" for k, v in value.items()
+        )
         return f"{{{items}}}"
     return str(value)
 
@@ -67,12 +79,13 @@ def _dump_table(
     for key in simple_keys:
         value = data[key]
         formatted = _format_value(value)
-        lines.append(f"{key} = {formatted}")
+        lines.append(f"{_quote_key(key)} = {formatted}")
 
     # Write sub-tables
     for key in table_keys:
         value = data[key]
-        full_key = f"{prefix}.{key}" if prefix else key
+        quoted = _quote_key(key)
+        full_key = f"{prefix}.{quoted}" if prefix else quoted
 
         if isinstance(value, dict):
             if lines and lines[-1] != "":

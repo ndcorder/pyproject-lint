@@ -6,7 +6,7 @@ import enum
 from collections.abc import Callable
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Severity(str, enum.Enum):
@@ -38,7 +38,7 @@ class Diagnostic(BaseModel):
 class LintResult(BaseModel):
     """Collection of diagnostics from a lint run."""
 
-    diagnostics: list[Diagnostic] = []
+    diagnostics: list[Diagnostic] = Field(default_factory=list)
 
     @property
     def has_errors(self) -> bool:

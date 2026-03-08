@@ -29,17 +29,14 @@ def get_rules() -> dict[str, RuleFunc]:
 
 def run_rules(
     data: dict[str, Any],
-    backend: str | None = None,
+    backend: str | None = None,  # noqa: ARG001
 ) -> LintResult:
-    """Run all registered rules against parsed TOML data."""
+    """Run all registered rules against parsed TOML data.
+
+    Each rule handles its own backend detection internally.
+    """
     result = LintResult()
-    for rule_id, rule_func in _rules.items():
-        # Skip backend-specific rules that don't match
-        if rule_id.startswith("backend-") and backend:
-            # Only run rules for the specified backend
-            rule_backend = rule_id.split("-")[1] if "-" in rule_id else ""
-            if rule_backend and rule_backend not in (backend, "detect"):
-                continue
+    for rule_func in _rules.values():
         diagnostics = rule_func(data)
         for d in diagnostics:
             result.add(d)

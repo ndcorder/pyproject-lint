@@ -10,11 +10,10 @@ import click
 from rich.console import Console
 from rich.table import Table
 
+# Import rules to trigger registration
 import pyproject_lint.rules.backend  # noqa: F401
 import pyproject_lint.rules.classifiers  # noqa: F401
 import pyproject_lint.rules.dependencies  # noqa: F401
-
-# Import rules to trigger registration
 import pyproject_lint.rules.pep  # noqa: F401
 from pyproject_lint import __version__
 from pyproject_lint.fixer import fix_file
@@ -149,9 +148,7 @@ def fix(path: str, dry_run: bool, backend: str) -> None:
 
     # Re-check after fixes to show remaining issues
     if not dry_run:
-        from pyproject_lint.parser import load_toml as reload
-
-        new_data = reload(filepath)
+        new_data = load_toml(filepath)
         new_result = run_rules(new_data, backend=detected)
         if new_result.has_errors:
             console.print("[yellow]Remaining issues after fix:[/]")
