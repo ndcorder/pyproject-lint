@@ -30,9 +30,6 @@ _PEP621_KEYS = {
     "dynamic",
 }
 
-# Keys that are required unless listed in dynamic
-_PEP621_CONDITIONALLY_REQUIRED = {"name", "version"}
-
 
 @register_rule("pep517-build-system")
 def check_pep517_build_system(data: dict[str, Any]) -> list[Diagnostic]:
@@ -46,7 +43,9 @@ def check_pep517_build_system(data: dict[str, Any]) -> list[Diagnostic]:
             Diagnostic(
                 rule_id="pep517-build-system",
                 severity=Severity.WARNING,
-                message="Missing [build-system] table. Consider adding one per PEP 517/518.",
+                message=(
+                    "Missing [build-system] table. Consider adding one per PEP 517/518."
+                ),
                 key_path="build-system",
             )
         )
@@ -89,7 +88,11 @@ def check_pep517_build_system(data: dict[str, Any]) -> list[Diagnostic]:
             Diagnostic(
                 rule_id="pep517-build-system",
                 severity=Severity.WARNING,
-                message="[build-system] has 'requires' but no 'build-backend'. Consider adding one (PEP 517).",
+                message=(
+                    "[build-system] has 'requires' but no"
+                    " 'build-backend'. Consider adding"
+                    " one (PEP 517)."
+                ),
                 key_path="build-system.build-backend",
             )
         )
@@ -138,7 +141,10 @@ def check_pep621_metadata(data: dict[str, Any]) -> list[Diagnostic]:
             Diagnostic(
                 rule_id="pep621-metadata",
                 severity=Severity.ERROR,
-                message="[project] must have a 'name' field (PEP 621). 'name' cannot be dynamic.",
+                message=(
+                    "[project] must have a 'name' field"
+                    " (PEP 621). 'name' cannot be dynamic."
+                ),
                 key_path="project.name",
             )
         )
@@ -159,7 +165,10 @@ def check_pep621_metadata(data: dict[str, Any]) -> list[Diagnostic]:
                 Diagnostic(
                     rule_id="pep621-metadata",
                     severity=Severity.WARNING,
-                    message=f"project.name '{name}' may not be a valid package name (PEP 508).",
+                    message=(
+                        f"project.name '{name}' may not be"
+                        " a valid package name (PEP 508)."
+                    ),
                     key_path="project.name",
                 )
             )
@@ -169,7 +178,10 @@ def check_pep621_metadata(data: dict[str, Any]) -> list[Diagnostic]:
             Diagnostic(
                 rule_id="pep621-metadata",
                 severity=Severity.ERROR,
-                message="[project] must have 'version' field or list it in 'dynamic' (PEP 621).",
+                message=(
+                    "[project] must have 'version' field"
+                    " or list it in 'dynamic' (PEP 621)."
+                ),
                 key_path="project.version",
             )
         )
@@ -194,7 +206,11 @@ def check_pep621_metadata(data: dict[str, Any]) -> list[Diagnostic]:
                 Diagnostic(
                     rule_id="pep621-metadata",
                     severity=Severity.WARNING,
-                    message=f"Unknown key '{key}' in [project]. Valid PEP 621 keys: {', '.join(sorted(_PEP621_KEYS))}.",
+                    message=(
+                        f"Unknown key '{key}' in [project]."
+                        " Valid PEP 621 keys:"
+                        f" {', '.join(sorted(_PEP621_KEYS))}."
+                    ),
                     key_path=f"project.{key}",
                 )
             )
@@ -253,7 +269,11 @@ def check_pep621_metadata(data: dict[str, Any]) -> list[Diagnostic]:
                             Diagnostic(
                                 rule_id="pep621-metadata",
                                 severity=Severity.ERROR,
-                                message=f"project.{field}[{i}] must be a table with 'name' and/or 'email'.",
+                                message=(
+                                    f"project.{field}[{i}] must be"
+                                    " a table with 'name'"
+                                    " and/or 'email'."
+                                ),
                                 key_path=f"project.{field}[{i}]",
                             )
                         )
@@ -265,7 +285,12 @@ def check_pep621_metadata(data: dict[str, Any]) -> list[Diagnostic]:
                                     Diagnostic(
                                         rule_id="pep621-metadata",
                                         severity=Severity.WARNING,
-                                        message=f"Unknown key '{k}' in project.{field}[{i}]. Expected 'name' or 'email'.",
+                                        message=(
+                                            f"Unknown key '{k}' in"
+                                            f" project.{field}[{i}]."
+                                            " Expected 'name'"
+                                            " or 'email'."
+                                        ),
                                         key_path=f"project.{field}[{i}].{k}",
                                     )
                                 )
@@ -302,7 +327,10 @@ def check_pep621_metadata(data: dict[str, Any]) -> list[Diagnostic]:
                         Diagnostic(
                             rule_id="pep621-metadata",
                             severity=Severity.ERROR,
-                            message=f"project.optional-dependencies.{group_name} must be a list.",
+                            message=(
+                                "project.optional-dependencies"
+                                f".{group_name} must be a list."
+                            ),
                             key_path=f"project.optional-dependencies.{group_name}",
                         )
                     )
@@ -354,7 +382,10 @@ def check_pep735_dependency_groups(data: dict[str, Any]) -> list[Diagnostic]:
                             Diagnostic(
                                 rule_id="pep735-dependency-groups",
                                 severity=Severity.ERROR,
-                                message=f"dependency-groups.{group_name}[{i}] references unknown group '{ref}'.",
+                                message=(
+                                    f"dependency-groups.{group_name}[{i}]"
+                                    f" references unknown group '{ref}'."
+                                ),
                                 key_path=f"dependency-groups.{group_name}[{i}]",
                             )
                         )
@@ -363,7 +394,11 @@ def check_pep735_dependency_groups(data: dict[str, Any]) -> list[Diagnostic]:
                         Diagnostic(
                             rule_id="pep735-dependency-groups",
                             severity=Severity.WARNING,
-                            message=f"dependency-groups.{group_name}[{i}] is a table but missing 'include-group' key.",
+                            message=(
+                                f"dependency-groups.{group_name}[{i}]"
+                                " is a table but missing"
+                                " 'include-group' key."
+                            ),
                             key_path=f"dependency-groups.{group_name}[{i}]",
                         )
                     )
@@ -372,7 +407,11 @@ def check_pep735_dependency_groups(data: dict[str, Any]) -> list[Diagnostic]:
                     Diagnostic(
                         rule_id="pep735-dependency-groups",
                         severity=Severity.ERROR,
-                        message=f"dependency-groups.{group_name}[{i}] must be a string or include-group table.",
+                        message=(
+                            f"dependency-groups.{group_name}[{i}]"
+                            " must be a string or"
+                            " include-group table."
+                        ),
                         key_path=f"dependency-groups.{group_name}[{i}]",
                     )
                 )

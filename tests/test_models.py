@@ -48,12 +48,8 @@ def test_lint_result_empty():
 
 def test_lint_result_counts():
     result = LintResult()
-    result.add(
-        Diagnostic(rule_id="r1", severity=Severity.ERROR, message="e1")
-    )
-    result.add(
-        Diagnostic(rule_id="r2", severity=Severity.WARNING, message="w1")
-    )
+    result.add(Diagnostic(rule_id="r1", severity=Severity.ERROR, message="e1"))
+    result.add(Diagnostic(rule_id="r2", severity=Severity.WARNING, message="w1"))
     result.add(
         Diagnostic(
             rule_id="r3",

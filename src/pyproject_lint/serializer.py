@@ -38,9 +38,7 @@ def _format_value(value: Any, indent: int = 0) -> str:
         return "\n".join(lines)
     if isinstance(value, dict):
         # Inline table for simple cases
-        items = ", ".join(
-            f"{k} = {_format_value(v)}" for k, v in value.items()
-        )
+        items = ", ".join(f"{k} = {_format_value(v)}" for k, v in value.items())
         return f"{{{items}}}"
     return str(value)
 
@@ -76,27 +74,13 @@ def _dump_table(
         value = data[key]
         full_key = f"{prefix}.{key}" if prefix else key
 
-        # Check if this is a table of tables (array of tables)
         if isinstance(value, dict):
-            # Check if any sub-values are also tables
-            has_sub_tables = any(
-                isinstance(v, dict) and not _is_inline_table(v)
-                for v in value.values()
-            )
-
             if lines and lines[-1] != "":
                 lines.append("")
             lines.append(f"[{full_key}]")
             _dump_table(value, full_key, lines)
 
     return lines
-
-
-def _is_inline_table(d: dict) -> bool:
-    """Check if a dict should be rendered as an inline table."""
-    if len(d) > 3:
-        return False
-    return all(not isinstance(v, (dict, list)) for v in d.values())
 
 
 def dumps_toml(data: dict[str, Any]) -> str:

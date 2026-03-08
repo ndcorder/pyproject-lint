@@ -1,6 +1,5 @@
 """Tests for dependency audit rules."""
 
-from pyproject_lint.models import Severity
 from pyproject_lint.rules.dependencies import check_dependencies
 
 

@@ -6,9 +6,7 @@ from pyproject_lint.models import Diagnostic, Severity
 
 def test_apply_fixes_no_fixes():
     data = {"project": {"name": "foo"}}
-    diags = [
-        Diagnostic(rule_id="r1", severity=Severity.ERROR, message="no fix")
-    ]
+    diags = [Diagnostic(rule_id="r1", severity=Severity.ERROR, message="no fix")]
     result, count = apply_fixes(data, diags)
     assert count == 0
     assert result == data

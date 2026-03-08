@@ -1,13 +1,11 @@
 """Tests for backend-specific rules."""
 
-from pyproject_lint.models import Severity
 from pyproject_lint.rules.backend import (
     check_hatch,
     check_poetry,
     check_setuptools,
     check_uv,
 )
-
 
 # --- Setuptools tests ---
 

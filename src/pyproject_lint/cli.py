@@ -10,17 +10,17 @@ import click
 from rich.console import Console
 from rich.table import Table
 
+import pyproject_lint.rules.backend  # noqa: F401
+import pyproject_lint.rules.classifiers  # noqa: F401
+import pyproject_lint.rules.dependencies  # noqa: F401
+
+# Import rules to trigger registration
+import pyproject_lint.rules.pep  # noqa: F401
 from pyproject_lint import __version__
 from pyproject_lint.fixer import fix_file
 from pyproject_lint.models import LintResult, Severity
 from pyproject_lint.parser import ParseError, load_toml
 from pyproject_lint.registry import detect_backend, run_rules
-
-# Import rules to trigger registration
-import pyproject_lint.rules.pep  # noqa: F401
-import pyproject_lint.rules.backend  # noqa: F401
-import pyproject_lint.rules.classifiers  # noqa: F401
-import pyproject_lint.rules.dependencies  # noqa: F401
 
 console = Console(stderr=True)
 

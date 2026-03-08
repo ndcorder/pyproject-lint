@@ -59,7 +59,10 @@ def check_dependencies(data: dict[str, Any]) -> list[Diagnostic]:
                 Diagnostic(
                     rule_id="deps-audit",
                     severity=Severity.WARNING,
-                    message=f"Dependency '{dep}' uses exact pinning. Consider using >= or ~= for flexibility.",
+                    message=(
+                        f"Dependency '{dep}' uses exact pinning."
+                        " Consider using >= or ~= for flexibility."
+                    ),
                     key_path=f"project.dependencies[{i}]",
                 )
             )
@@ -70,7 +73,10 @@ def check_dependencies(data: dict[str, Any]) -> list[Diagnostic]:
                 Diagnostic(
                     rule_id="deps-audit",
                     severity=Severity.WARNING,
-                    message=f"Duplicate dependency '{name}' (first at index {seen_names[name]}).",
+                    message=(
+                        f"Duplicate dependency '{name}'"
+                        f" (first at index {seen_names[name]})."
+                    ),
                     key_path=f"project.dependencies[{i}]",
                 )
             )
@@ -113,7 +119,10 @@ def check_dependencies(data: dict[str, Any]) -> list[Diagnostic]:
                         Diagnostic(
                             rule_id="deps-audit",
                             severity=Severity.WARNING,
-                            message=f"Duplicate dependency '{dep_name}' in optional-dependencies.{group_name}.",
+                            message=(
+                                f"Duplicate dependency '{dep_name}'"
+                                f" in optional-dependencies.{group_name}."
+                            ),
                             key_path=f"project.optional-dependencies.{group_name}[{j}]",
                         )
                     )

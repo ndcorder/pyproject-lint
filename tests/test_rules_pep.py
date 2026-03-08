@@ -7,7 +7,6 @@ from pyproject_lint.rules.pep import (
     check_pep735_dependency_groups,
 )
 
-
 # --- PEP 517/518 build-system tests ---
 
 

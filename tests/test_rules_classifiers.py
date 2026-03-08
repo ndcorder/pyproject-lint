@@ -21,11 +21,7 @@ class TestClassifiers:
         assert len(diags) == 0
 
     def test_invalid_classifier(self):
-        data = {
-            "project": {
-                "classifiers": ["This Is Not A Real Classifier"]
-            }
-        }
+        data = {"project": {"classifiers": ["This Is Not A Real Classifier"]}}
         diags = check_classifiers(data)
         assert len(diags) == 1
         assert diags[0].severity == Severity.ERROR
@@ -44,11 +40,7 @@ class TestClassifiers:
 
     def test_typo_suggestion(self):
         # Close enough to get a suggestion
-        data = {
-            "project": {
-                "classifiers": ["Development Status :: 3 - Alfa"]
-            }
-        }
+        data = {"project": {"classifiers": ["Development Status :: 3 - Alfa"]}}
         diags = check_classifiers(data)
         assert len(diags) >= 1
         # Should either suggest a fix or report unknown

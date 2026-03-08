@@ -17,9 +17,7 @@ except ImportError:
     KNOWN_CLASSIFIERS = set()
 
 
-def _make_classifier_fix(
-    key_path: str, bad: str, good: str
-) -> Any:
+def _make_classifier_fix(bad: str, good: str) -> Any:
     """Create a fix that replaces a bad classifier with a good one."""
 
     def fix(data: dict[str, Any]) -> dict[str, Any]:
@@ -91,10 +89,12 @@ def check_classifiers(data: dict[str, Any]) -> list[Diagnostic]:
                     Diagnostic(
                         rule_id="classifiers",
                         severity=Severity.ERROR,
-                        message=f"Unknown classifier '{classifier}'. Did you mean '{matches[0]}'?",
+                        message=(
+                            f"Unknown classifier '{classifier}'."
+                            f" Did you mean '{matches[0]}'?"
+                        ),
                         key_path=f"project.classifiers[{i}]",
                         fix=_make_classifier_fix(
-                            f"project.classifiers[{i}]",
                             classifier,
                             matches[0],
                         ),

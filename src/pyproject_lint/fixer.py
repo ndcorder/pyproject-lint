@@ -14,7 +14,8 @@ def apply_fixes(
     data: dict[str, Any],
     diagnostics: list[Diagnostic],
 ) -> tuple[dict[str, Any], int]:
-    """Apply all available fixes and return the modified data and count of fixes applied."""
+    """Apply all available fixes and return the modified data
+    and count of fixes applied."""
     fixed_data = copy.deepcopy(data)
     fix_count = 0
 

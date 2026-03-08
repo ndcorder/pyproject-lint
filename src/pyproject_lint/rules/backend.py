@@ -134,7 +134,10 @@ def check_setuptools(data: dict[str, Any]) -> list[Diagnostic]:
             Diagnostic(
                 rule_id="backend-setuptools",
                 severity=Severity.WARNING,
-                message="'namespace-packages' is deprecated. Use implicit namespace packages instead.",
+                message=(
+                    "'namespace-packages' is deprecated."
+                    " Use implicit namespace packages instead."
+                ),
                 key_path="tool.setuptools.namespace-packages",
             )
         )
@@ -264,7 +267,10 @@ def check_uv(data: dict[str, Any]) -> list[Diagnostic]:
             Diagnostic(
                 rule_id="backend-uv",
                 severity=Severity.WARNING,
-                message="tool.uv.dev-dependencies is deprecated. Use [dependency-groups] instead (PEP 735).",
+                message=(
+                    "tool.uv.dev-dependencies is deprecated."
+                    " Use [dependency-groups] instead (PEP 735)."
+                ),
                 key_path="tool.uv.dev-dependencies",
             )
         )
